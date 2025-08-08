@@ -5,145 +5,185 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Grammar Linkers Quiz</title>
   <style>
+    * {
+      box-sizing: border-box;
+    }
     body {
-      font-family: Arial, sans-serif;
-      margin: 2rem;
-      line-height: 1.6;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f4f6f9;
+      color: #333;
+      margin: 0;
+      padding: 2rem;
+    }
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 10px;
+      padding: 2rem;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
     }
     h1 {
-      color: #333;
+      text-align: center;
+      margin-bottom: 2rem;
+      color: #2c3e50;
     }
     .question {
-      margin-bottom: 1.5rem;
+      margin-bottom: 1.8rem;
     }
-    .question input[type="text"], .question textarea {
+    .question label {
+      font-weight: bold;
       display: block;
+      margin-bottom: 0.6rem;
+    }
+    input[type="text"], textarea {
       width: 100%;
-      margin-top: 0.5rem;
-      padding: 0.5rem;
+      padding: 0.6rem;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+      margin-top: 0.4rem;
     }
     .options label {
       display: block;
-      margin-bottom: 0.3rem;
-    }
-    .feedback {
-      margin-top: 1rem;
-      font-weight: bold;
+      margin: 0.3rem 0;
     }
     button {
-      margin-top: 2rem;
-      padding: 0.75rem 1.5rem;
-      background-color: #4CAF50;
+      background-color: #3498db;
       color: white;
       border: none;
+      padding: 0.8rem 1.5rem;
+      border-radius: 5px;
+      font-size: 1rem;
       cursor: pointer;
+      margin: 1rem auto;
+      display: block;
+    }
+    button:hover {
+      background-color: #2980b9;
+    }
+    .feedback {
+      margin-top: 2rem;
+      text-align: center;
+      font-weight: bold;
+      font-size: 1.2rem;
+      color: #27ae60;
+    }
+    .nav {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+    .nav a {
+      text-decoration: none;
+      color: #3498db;
+      font-weight: bold;
+      margin: 0 1rem;
+    }
+    .answers {
+      display: none;
+      background: #ecf0f1;
+      border-left: 4px solid #3498db;
+      padding: 1rem;
+      margin-top: 2rem;
     }
   </style>
 </head>
 <body>
-  <h1>Grammar Linkers Quiz</h1>
-  <form id="quizForm">
-    <!-- Existing 8 questions (q1–q8) remain here -->
-    <!-- Adding q9–q20 below -->
-    <div class="question">
-      <label>9. Not only is she smart _____ also very kind.</label>
-      <input type="text" name="q9" />
+  <div class="container">
+    <div class="nav">
+      <a href="/">🏠 返回首页</a>
+      <a href="#" onclick="location.reload()">🔄 重新开始练习</a>
     </div>
-    <div class="question">
-      <label>10. He didn't study. _____, he failed the test.</label>
-      <input type="text" name="q10" />
-    </div>
-    <div class="question">
-      <label>11. Translate: 只要你努力，就一定会成功。</label>
-      <textarea name="q11"></textarea>
-    </div>
-    <div class="question">
-      <label>12. _____ he apologizes, I won’t forgive him.</label>
-      <input type="text" name="q12" />
-    </div>
-    <div class="question">
-      <label>13. We will go out _____ it stops raining.</label>
-      <input type="text" name="q13" />
-    </div>
-    <div class="question">
-      <label>14. Translate: 他越吃越胖。</label>
-      <textarea name="q14"></textarea>
-    </div>
-    <div class="question">
-      <label>15. She stayed at work late _____ she had a deadline.</label>
-      <input type="text" name="q15" />
-    </div>
-    <div class="question">
-      <label>16. Translate: 既然你来了，那我们开始吧。</label>
-      <textarea name="q16"></textarea>
-    </div>
-    <div class="question">
-      <label>17. You must leave now _____ you’ll miss the train.</label>
-      <input type="text" name="q17" />
-    </div>
-    <div class="question">
-      <label>18. He is _____ lazy _____ dishonest. (两者都)</label>
-      <input type="text" name="q18" />
-    </div>
-    <div class="question">
-      <label>19. Translate: 尽管他很穷，他仍然很快乐。</label>
-      <textarea name="q19"></textarea>
-    </div>
-    <div class="question">
-      <label>20. _____ he worked hard, he failed. (转折关系)</label>
-      <input type="text" name="q20" />
-    </div>
-
-    <button type="submit">Submit</button>
+    <h1>Grammar Linkers Quiz</h1>
+    <form id="quizForm"></form>
+    <button type="submit" form="quizForm">Submit</button>
+    <button type="button" onclick="showAnswers()">📘 显示参考答案</button>
     <div class="feedback" id="result"></div>
-  </form>
+    <div class="answers" id="answersBox">
+      <h3>参考答案：</h3>
+      <ul id="answersList"></ul>
+    </div>
+  </div>
 
   <script>
-    document.getElementById('quizForm').addEventListener('submit', function(event) {
+    const questions = [
+      { type: 'mc', q: '1. _____ it was raining, we still went to the park.', name: 'q1', options: ['Because', 'Although', 'If', 'Unless'], answer: 'Although' },
+      { type: 'rewrite', q: '2. Rewrite using "so": Because he was tired, he went to bed early.', name: 'q2', answer: 'so' },
+      { type: 'fill', q: '3. Fill in the blank: I will call you _____ I arrive.', name: 'q3', answer: 'as soon as' },
+      { type: 'mc', q: '4. "If you will come, we will be happy." Is this sentence correct?', name: 'q4', options: ['Yes', 'No'], answer: 'No' },
+      { type: 'translate', q: '5. Translate: 虽然他很忙，但他还是帮助了我。', name: 'q5', answer: 'although' },
+      { type: 'fill', q: '6. Fill in the blank: _____ you try hard, you won’t succeed.', name: 'q6', answer: 'unless' },
+      { type: 'translate', q: '7. Translate: 他一到家就开始做饭。', name: 'q7', answer: 'as soon as' },
+      { type: 'mc', q: '8. We stayed inside. _____, it was snowing heavily.', name: 'q8', options: ['Although', 'Unless', 'Therefore', 'Since'], answer: 'Therefore' },
+      { type: 'fill', q: '9. Not only is she smart _____ also very kind.', name: 'q9', answer: 'but' },
+      { type: 'fill', q: '10. He didn’t study. _____, he failed the test.', name: 'q10', answer: 'therefore' },
+      { type: 'translate', q: '11. Translate: 只要你努力，就一定会成功。', name: 'q11', answer: 'as long as' },
+      { type: 'fill', q: '12. _____ he apologizes, I won’t forgive him.', name: 'q12', answer: 'even if' },
+      { type: 'fill', q: '13. We will go out _____ it stops raining.', name: 'q13', answer: 'if' },
+      { type: 'translate', q: '14. Translate: 他越吃越胖。', name: 'q14', answer: 'the more' },
+      { type: 'fill', q: '15. She stayed at work late _____ she had a deadline.', name: 'q15', answer: 'because' },
+      { type: 'translate', q: '16. Translate: 既然你来了，那我们开始吧。', name: 'q16', answer: 'now that' },
+      { type: 'fill', q: '17. You must leave now _____ you’ll miss the train.', name: 'q17', answer: 'or' },
+      { type: 'fill', q: '18. He is _____ lazy _____ dishonest. (两者都)', name: 'q18', answer: 'both and' },
+      { type: 'translate', q: '19. Translate: 尽管他很穷，他仍然很快乐。', name: 'q19', answer: 'although' },
+      { type: 'fill', q: '20. _____ he worked hard, he failed. (转折关系)', name: 'q20', answer: 'though' }
+    ];
+
+    const form = document.getElementById('quizForm');
+    const answersList = document.getElementById('answersList');
+
+    questions.forEach((q, i) => {
+      const div = document.createElement('div');
+      div.className = 'question';
+      const label = document.createElement('label');
+      label.innerText = q.q;
+      div.appendChild(label);
+      if (q.type === 'mc') {
+        q.options.forEach(opt => {
+          const optLabel = document.createElement('label');
+          const input = document.createElement('input');
+          input.type = 'radio';
+          input.name = q.name;
+          input.value = opt;
+          optLabel.appendChild(input);
+          optLabel.append(` ${opt}`);
+          div.appendChild(optLabel);
+        });
+      } else if (q.type === 'fill' || q.type === 'rewrite') {
+        const input = document.createElement('input');
+        input.type = 'text';
+        input.name = q.name;
+        div.appendChild(input);
+      } else if (q.type === 'translate') {
+        const textarea = document.createElement('textarea');
+        textarea.name = q.name;
+        div.appendChild(textarea);
+      }
+      form.appendChild(div);
+
+      const ansItem = document.createElement('li');
+      ansItem.innerText = `${q.q} → ${q.answer}`;
+      answersList.appendChild(ansItem);
+    });
+
+    form.addEventListener('submit', function (event) {
       event.preventDefault();
       let score = 0;
-      const answers = {
-        q1: "Although",
-        q2: "He was tired, so he went to bed early.",
-        q3: "as soon as",
-        q4: "No",
-        q5: "Although he was busy, he still helped me.",
-        q6: "Unless",
-        q7: "As soon as he got home, he started cooking.",
-        q8: "Therefore",
-        q9: "but",
-        q10: "Therefore",
-        q11: "As long as you work hard, you will succeed.",
-        q12: "Even if",
-        q13: "if",
-        q14: "The more he eats, the fatter he gets.",
-        q15: "because",
-        q16: "Now that you're here, let's start.",
-        q17: "or",
-        q18: "both and",
-        q19: "Although he is poor, he is still happy.",
-        q20: "Though"
-      };
-
-      const userAnswers = new FormData(event.target);
-
-      for (let key in answers) {
-        let userAnswer = userAnswers.get(key);
-        if (!userAnswer) continue;
-
-        if (["q2", "q5", "q7", "q11", "q14", "q16", "q19"].includes(key)) {
-          if (userAnswer.trim().toLowerCase().includes(answers[key].toLowerCase().split(' ')[0])) {
-            score++;
-          }
+      const formData = new FormData(form);
+      questions.forEach(q => {
+        const userInput = formData.get(q.name)?.toLowerCase().trim() || '';
+        if (q.type === 'translate' || q.type === 'rewrite') {
+          if (userInput.includes(q.answer)) score++;
         } else {
-          if (userAnswer.trim().toLowerCase().includes(answers[key].toLowerCase().split(' ')[0])) {
-            score++;
-          }
+          if (userInput === q.answer.toLowerCase()) score++;
         }
-      }
-
-      document.getElementById('result').innerText = `You scored ${score} out of 20.`;
+      });
+      document.getElementById('result').innerText = `You scored ${score} out of ${questions.length}.`;
     });
+
+    function showAnswers() {
+      document.getElementById('answersBox').style.display = 'block';
+      document.getElementById('answersBox').scrollIntoView({ behavior: 'smooth' });
+    }
   </script>
 </body>
 </html>
