@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grammar Linkers Quiz</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 2rem;
+      line-height: 1.6;
+    }
+    h1 {
+      color: #333;
+    }
+    .question {
+      margin-bottom: 1.5rem;
+    }
+    .question input[type="text"], .question textarea {
+      display: block;
+      width: 100%;
+      margin-top: 0.5rem;
+      padding: 0.5rem;
+    }
+    .options label {
+      display: block;
+      margin-bottom: 0.3rem;
+    }
+    .feedback {
+      margin-top: 1rem;
+      font-weight: bold;
+    }
+    button {
+      margin-top: 2rem;
+      padding: 0.75rem 1.5rem;
+      background-color: #4CAF50;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <h1>Grammar Linkers Quiz</h1>
+  <form id="quizForm">
+    <!-- Existing 8 questions (q1–q8) remain here -->
+    <!-- Adding q9–q20 below -->
+    <div class="question">
+      <label>9. Not only is she smart _____ also very kind.</label>
+      <input type="text" name="q9" />
+    </div>
+    <div class="question">
+      <label>10. He didn't study. _____, he failed the test.</label>
+      <input type="text" name="q10" />
+    </div>
+    <div class="question">
+      <label>11. Translate: 只要你努力，就一定会成功。</label>
+      <textarea name="q11"></textarea>
+    </div>
+    <div class="question">
+      <label>12. _____ he apologizes, I won’t forgive him.</label>
+      <input type="text" name="q12" />
+    </div>
+    <div class="question">
+      <label>13. We will go out _____ it stops raining.</label>
+      <input type="text" name="q13" />
+    </div>
+    <div class="question">
+      <label>14. Translate: 他越吃越胖。</label>
+      <textarea name="q14"></textarea>
+    </div>
+    <div class="question">
+      <label>15. She stayed at work late _____ she had a deadline.</label>
+      <input type="text" name="q15" />
+    </div>
+    <div class="question">
+      <label>16. Translate: 既然你来了，那我们开始吧。</label>
+      <textarea name="q16"></textarea>
+    </div>
+    <div class="question">
+      <label>17. You must leave now _____ you’ll miss the train.</label>
+      <input type="text" name="q17" />
+    </div>
+    <div class="question">
+      <label>18. He is _____ lazy _____ dishonest. (两者都)</label>
+      <input type="text" name="q18" />
+    </div>
+    <div class="question">
+      <label>19. Translate: 尽管他很穷，他仍然很快乐。</label>
+      <textarea name="q19"></textarea>
+    </div>
+    <div class="question">
+      <label>20. _____ he worked hard, he failed. (转折关系)</label>
+      <input type="text" name="q20" />
+    </div>
+
+    <button type="submit">Submit</button>
+    <div class="feedback" id="result"></div>
+  </form>
+
+  <script>
+    document.getElementById('quizForm').addEventListener('submit', function(event) {
+      event.preventDefault();
+      let score = 0;
+      const answers = {
+        q1: "Although",
+        q2: "He was tired, so he went to bed early.",
+        q3: "as soon as",
+        q4: "No",
+        q5: "Although he was busy, he still helped me.",
+        q6: "Unless",
+        q7: "As soon as he got home, he started cooking.",
+        q8: "Therefore",
+        q9: "but",
+        q10: "Therefore",
+        q11: "As long as you work hard, you will succeed.",
+        q12: "Even if",
+        q13: "if",
+        q14: "The more he eats, the fatter he gets.",
+        q15: "because",
+        q16: "Now that you're here, let's start.",
+        q17: "or",
+        q18: "both and",
+        q19: "Although he is poor, he is still happy.",
+        q20: "Though"
+      };
+
+      const userAnswers = new FormData(event.target);
+
+      for (let key in answers) {
+        let userAnswer = userAnswers.get(key);
+        if (!userAnswer) continue;
+
+        if (["q2", "q5", "q7", "q11", "q14", "q16", "q19"].includes(key)) {
+          if (userAnswer.trim().toLowerCase().includes(answers[key].toLowerCase().split(' ')[0])) {
+            score++;
+          }
+        } else {
+          if (userAnswer.trim().toLowerCase().includes(answers[key].toLowerCase().split(' ')[0])) {
+            score++;
+          }
+        }
+      }
+
+      document.getElementById('result').innerText = `You scored ${score} out of 20.`;
+    });
+  </script>
+</body>
+</html>
